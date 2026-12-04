@@ -1,1 +1,183 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"> <title>Nonodle</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"> <link rel="stylesheet" href="styles.css"> </head> <body> <div class="sky" id="sky"> <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"> <defs> <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#ffeef6"/><stop offset=".55" stop-color="#f1e9ff"/><stop offset="1" stop-color="#fff3ee"/> </linearGradient> <linearGradient id="fujiG" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#cbbdf6"/><stop offset="1" stop-color="#ece5ff"/> </linearGradient> <g id="wave" fill="#ffe4f0" stroke="#ffc6dd" stroke-width="2"> <circle r="24"/><circle r="17"/><circle r="10"/><circle r="3.5"/> </g> <pattern id="seigaiha" width="48" height="24" patternUnits="userSpaceOnUse"> <use href="#wave"/><use href="#wave" x="48"/> <use href="#wave" x="24" y="12"/> <use href="#wave" y="24"/><use href="#wave" x="48" y="24"/> </pattern> </defs> <rect width="1600" height="900" fill="url(#skyG)"/> <circle cx="1210" cy="250" r="110" fill="#ffcfe0" opacity=".7"/> <g fill="#fff" opacity=".6"> <rect x="120" y="170" width="360" height="26" rx="13"/><rect x="220" y="204" width="270" height="22" rx="11"/> <rect x="1010" y="370" width="300" height="22" rx="11"/><rect x="1090" y="400" width="380" height="24" rx="12"/> <rect x="470" y="560" width="250" height="18" rx="9"/> </g> <path d="M260 900L690 470Q720 440 750 438H850Q880 440 910 470L1340 900Z" fill="url(#fujiG)"/> <path d="M690 470Q720 440 750 438H850Q880 440 910 470L955 515L925 505L900 540L872 510L840 548L808 512L775 545L748 508L716 530L690 505L645 515Z" fill="#fff"/> <path d="M0 760Q300 680 620 740T1240 720Q1450 700 1600 740V900H0Z" fill="#f7dbeb"/> <g transform="translate(300 670)" fill="#f59ab9" opacity=".85"> <path d="M-6 0Q30-8 66 0L64 7Q30 1-4 7Z"/><rect x="2" y="13" width="56" height="5" rx="1"/> <rect x="8" y="5" width="6" height="48"/><rect x="46" y="5" width="6" height="48"/> </g> <path d="M0 815Q400 770 800 808T1600 792V900H0Z" fill="#f2d6f2"/> <path d="M0 852Q400 826 800 850T1600 846V900H0Z" fill="url(#seigaiha)"/> </svg> <svg class="branch left" viewBox="0 0 300 220" aria-hidden="true"> <defs> <g id="bloom"> <g fill="#ffc4dc"> <ellipse cy="-6" rx="4.6" ry="6.2"/><ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(72)"/> <ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(144)"/><ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(216)"/> <ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(288)"/> </g> <circle r="2.6" fill="#ff8fbf"/> </g> </defs> <g fill="none" stroke="#b78a9e" stroke-linecap="round"> <path d="M-10 26C60 38 110 60 170 108S240 150 280 156" stroke-width="7"/> <path d="M92 54C110 32 130 22 152 18" stroke-width="4"/> <path d="M170 108C176 138 172 162 160 190" stroke-width="4"/> </g> <use href="#bloom" transform="translate(152 18) scale(1.6)"/> <use href="#bloom" transform="translate(122 34) scale(1.1) rotate(20)"/> <use href="#bloom" transform="translate(60 40) scale(1.4) rotate(40)"/> <use href="#bloom" transform="translate(205 128) scale(1.7) rotate(10)"/> <use href="#bloom" transform="translate(160 190) scale(1.3) rotate(50)"/> <use href="#bloom" transform="translate(178 150) scale(.9)"/> <use href="#bloom" transform="translate(280 156) scale(1.5) rotate(30)"/> <use href="#bloom" transform="translate(245 150) scale(1) rotate(60)"/> </svg> <svg class="branch right" viewBox="0 0 300 220" aria-hidden="true"> <g fill="none" stroke="#b78a9e" stroke-linecap="round"> <path d="M-10 26C60 38 110 60 170 108S240 150 280 156" stroke-width="7"/> <path d="M92 54C110 32 130 22 152 18" stroke-width="4"/> </g> <use href="#bloom" transform="translate(152 18) scale(1.5)"/> <use href="#bloom" transform="translate(70 42) scale(1.2) rotate(30)"/> <use href="#bloom" transform="translate(200 126) scale(1.6)"/> <use href="#bloom" transform="translate(280 156) scale(1.3) rotate(40)"/> </svg> </div> <div id="app"> <header> <div class="logo"><span class="a">Nono</span><span class="b">dle</span><span class="heart">♥</span></div> <div class="hright"> <div class="pill" id="coinPill"><span class="coin" id="coinIcon"></span><span id="coinCount">0</span></div> <button class="iconbtn" id="muteBtn" aria-label="Toggle sound">🔊</button> </div> </header> <div class="hud"> <div class="chip" id="sizeChip">🌸 <b>8×8</b></div> <div class="chip">⏱ <b id="timer">0:00</b></div> <div class="chip">↺ <b id="undoCt">0</b> · 🧽 <b id="clearCt">0</b></div> <div class="chip bonus" id="bonusChip">✦ <b id="bonusTxt">Flawless bonus</b></div> </div> <div class="friend"> <svg class="mochi" id="mochi" viewBox="0 0 100 90" aria-hidden="true"> <ellipse cx="50" cy="85" rx="28" ry="3.5" fill="#e9c4dc"/> <g class="body"> <path d="M50 14C78 14 92 36 92 57C92 77 74 83 50 83S8 77 8 57C8 36 22 14 50 14Z" fill="#fff" stroke="#f4c2da" stroke-width="3"/> <path d="M50 15C49 8 44 4 38 4C40 10 44 14 50 15Z" fill="#8fe3c0"/> <path d="M50 15C52 7 58 3 64 5C61 11 56 14 50 15Z" fill="#7fdcb4"/> <g class="eyes"> <ellipse cx="35" cy="50" rx="4.6" ry="6.2" fill="#5a3d5c"/> <ellipse cx="65" cy="50" rx="4.6" ry="6.2" fill="#5a3d5c"/> <circle cx="36.6" cy="47.6" r="1.7" fill="#fff"/><circle cx="66.6" cy="47.6" r="1.7" fill="#fff"/> </g> <g class="eyes-joy" fill="none" stroke="#5a3d5c" stroke-width="3.2" stroke-linecap="round"> <path d="M29 52Q35 44 41 52"/><path d="M59 52Q65 44 71 52"/> </g> <ellipse cx="24" cy="61" rx="7" ry="4" fill="#ffb6d3"/> <ellipse cx="76" cy="61" rx="7" ry="4" fill="#ffb6d3"/> <path class="m-norm" d="M44 60Q50 66 56 60" fill="none" stroke="#5a3d5c" stroke-width="2.8" stroke-linecap="round"/> <path class="m-open" d="M43 58Q50 74 57 58Z" fill="#ff7aa8" stroke="#5a3d5c" stroke-width="2.4" stroke-linejoin="round"/> </g> </svg> <div class="bubble" id="bubble">Hi hi! ♡</div> </div> <div class="wrap" id="wrap"><div id="board"></div><div class="banner" id="banner"></div></div> <div class="tools"> <div class="seg" id="seg"> <div class="thumb" id="thumb"></div> <button data-mode="fill" class="on">✿ Fill</button> <button data-mode="cross">✕ Mark</button> </div> <button class="btn" id="undoBtn" disabled="disabled">↺ Undo</button> <button class="btn warn" id="clearBtn">🧽 Clear</button> </div> <div class="hint">Tap or drag to paint · right-click or ✕ Mark to cross out · no undos, no clears = big bonus</div> <div class="test"> <span class="lbl">Test zone ✿</span> <button data-size="random" class="sel">Random</button> <button data-size="5x6">5×6</button> <button data-size="8x8">8×8</button> <button data-size="10x10">10×10</button> <button id="newBtn">New puzzle ↻</button> <button id="resetCoins">Reset coins</button> </div> </div> <div class="modal" id="modal"> <div class="card"> <svg viewBox="0 0 100 90" width="70" height="62" aria-hidden="true"> <path d="M50 14C78 14 92 36 92 57C92 77 74 83 50 83S8 77 8 57C8 36 22 14 50 14Z" fill="#fff" stroke="#f4c2da" stroke-width="3"/> <path d="M50 15C49 8 44 4 38 4C40 10 44 14 50 15Z" fill="#8fe3c0"/><path d="M50 15C52 7 58 3 64 5C61 11 56 14 50 15Z" fill="#7fdcb4"/> <g fill="none" stroke="#5a3d5c" stroke-width="3.2" stroke-linecap="round"><path d="M29 52Q35 44 41 52"/><path d="M59 52Q65 44 71 52"/></g> <ellipse cx="24" cy="61" rx="7" ry="4" fill="#ffb6d3"/><ellipse cx="76" cy="61" rx="7" ry="4" fill="#ffb6d3"/> <path d="M43 58Q50 74 57 58Z" fill="#ff7aa8" stroke="#5a3d5c" stroke-width="2.4" stroke-linejoin="round"/> </svg> <h2>Puzzle solved!</h2> <div class="tier" id="mTier">Flawless!</div> <div class="rows"> <div><span>Board</span><span id="mSize">8×8</span></div> <div><span>Time</span><span id="mTime">0:00</span></div> <div><span>Undos · Clears</span><span id="mUses">0 · 0</span></div> <div><span id="mBaseLbl">Board coins</span><span id="mBase">+25</span></div> <div><span>Tidy bonus</span><span id="mBonus">+25</span></div> <div class="tot"><span>Total</span><span><span class="coin" id="mCoin"></span><span id="mTotal">+50</span></span></div> </div> <textarea class="share" id="shareTxt" rows="4" readonly="readonly"></textarea> <div class="acts"> <button class="btn" id="copyBtn">Copy result</button> <button class="btn big" id="nextBtn">Next puzzle ✿</button> </div> </div> </div> <div id="fx"></div> <script src="game.js"></script> </body> </html> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Nonodle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" id="sky">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffeef6"/><stop offset=".55" stop-color="#f1e9ff"/><stop offset="1" stop-color="#fff3ee"/>
+      </linearGradient>
+      <linearGradient id="fujiG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#cbbdf6"/><stop offset="1" stop-color="#ece5ff"/>
+      </linearGradient>
+      <g id="wave" fill="#ffe4f0" stroke="#ffc6dd" stroke-width="2">
+        <circle r="24"/><circle r="17"/><circle r="10"/><circle r="3.5"/>
+      </g>
+      <pattern id="seigaiha" width="48" height="24" patternUnits="userSpaceOnUse">
+        <use href="#wave"/><use href="#wave" x="48"/>
+        <use href="#wave" x="24" y="12"/>
+        <use href="#wave" y="24"/><use href="#wave" x="48" y="24"/>
+      </pattern>
+    </defs>
+    <rect width="1600" height="900" fill="url(#skyG)"/>
+    <circle cx="1210" cy="250" r="110" fill="#ffcfe0" opacity=".7"/>
+    <g fill="#fff" opacity=".6">
+      <rect x="120" y="170" width="360" height="26" rx="13"/><rect x="220" y="204" width="270" height="22" rx="11"/>
+      <rect x="1010" y="370" width="300" height="22" rx="11"/><rect x="1090" y="400" width="380" height="24" rx="12"/>
+      <rect x="470" y="560" width="250" height="18" rx="9"/>
+    </g>
+    <path d="M260 900L690 470Q720 440 750 438H850Q880 440 910 470L1340 900Z" fill="url(#fujiG)"/>
+    <path d="M690 470Q720 440 750 438H850Q880 440 910 470L955 515L925 505L900 540L872 510L840 548L808 512L775 545L748 508L716 530L690 505L645 515Z" fill="#fff"/>
+    <path d="M0 760Q300 680 620 740T1240 720Q1450 700 1600 740V900H0Z" fill="#f7dbeb"/>
+    <g transform="translate(300 670)" fill="#f59ab9" opacity=".85">
+      <path d="M-6 0Q30-8 66 0L64 7Q30 1-4 7Z"/><rect x="2" y="13" width="56" height="5" rx="1"/>
+      <rect x="8" y="5" width="6" height="48"/><rect x="46" y="5" width="6" height="48"/>
+    </g>
+    <path d="M0 815Q400 770 800 808T1600 792V900H0Z" fill="#f2d6f2"/>
+    <path d="M0 852Q400 826 800 850T1600 846V900H0Z" fill="url(#seigaiha)"/>
+  </svg>
+  <svg class="branch left" viewBox="0 0 300 220" aria-hidden="true">
+    <defs>
+      <g id="bloom">
+        <g fill="#ffc4dc">
+          <ellipse cy="-6" rx="4.6" ry="6.2"/><ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(72)"/>
+          <ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(144)"/><ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(216)"/>
+          <ellipse cy="-6" rx="4.6" ry="6.2" transform="rotate(288)"/>
+        </g>
+        <circle r="2.6" fill="#ff8fbf"/>
+      </g>
+    </defs>
+    <g fill="none" stroke="#b78a9e" stroke-linecap="round">
+      <path d="M-10 26C60 38 110 60 170 108S240 150 280 156" stroke-width="7"/>
+      <path d="M92 54C110 32 130 22 152 18" stroke-width="4"/>
+      <path d="M170 108C176 138 172 162 160 190" stroke-width="4"/>
+    </g>
+    <use href="#bloom" transform="translate(152 18) scale(1.6)"/>
+    <use href="#bloom" transform="translate(122 34) scale(1.1) rotate(20)"/>
+    <use href="#bloom" transform="translate(60 40) scale(1.4) rotate(40)"/>
+    <use href="#bloom" transform="translate(205 128) scale(1.7) rotate(10)"/>
+    <use href="#bloom" transform="translate(160 190) scale(1.3) rotate(50)"/>
+    <use href="#bloom" transform="translate(178 150) scale(.9)"/>
+    <use href="#bloom" transform="translate(280 156) scale(1.5) rotate(30)"/>
+    <use href="#bloom" transform="translate(245 150) scale(1) rotate(60)"/>
+  </svg>
+  <svg class="branch right" viewBox="0 0 300 220" aria-hidden="true">
+    <g fill="none" stroke="#b78a9e" stroke-linecap="round">
+      <path d="M-10 26C60 38 110 60 170 108S240 150 280 156" stroke-width="7"/>
+      <path d="M92 54C110 32 130 22 152 18" stroke-width="4"/>
+    </g>
+    <use href="#bloom" transform="translate(152 18) scale(1.5)"/>
+    <use href="#bloom" transform="translate(70 42) scale(1.2) rotate(30)"/>
+    <use href="#bloom" transform="translate(200 126) scale(1.6)"/>
+    <use href="#bloom" transform="translate(280 156) scale(1.3) rotate(40)"/>
+  </svg>
+</div>
+
+<div id="app">
+  <header>
+    <div class="logo"><span class="a">Nono</span><span class="b">dle</span><span class="heart">♥</span></div>
+    <div class="hright">
+      <div class="pill" id="coinPill"><span class="coin" id="coinIcon"></span><span id="coinCount">0</span></div>
+      <button class="iconbtn" id="muteBtn" aria-label="Toggle sound">🔊</button>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="chip" id="sizeChip">🌸 <b>8×8</b></div>
+    <div class="chip">⏱ <b id="timer">0:00</b></div>
+    <div class="chip">↺ <b id="undoCt">0</b> · 🧽 <b id="clearCt">0</b></div>
+    <div class="hudbreak"></div>
+    <div class="chip bonus" id="bonusChip">✦ <b id="bonusTxt">Flawless bonus</b></div>
+  </div>
+
+  <div class="friend">
+    <svg class="mochi" id="mochi" viewBox="0 0 100 90" aria-hidden="true">
+      <ellipse cx="50" cy="85" rx="28" ry="3.5" fill="#e9c4dc"/>
+      <g class="body">
+        <path d="M50 14C78 14 92 36 92 57C92 77 74 83 50 83S8 77 8 57C8 36 22 14 50 14Z" fill="#fff" stroke="#f4c2da" stroke-width="3"/>
+        <path d="M50 15C49 8 44 4 38 4C40 10 44 14 50 15Z" fill="#8fe3c0"/>
+        <path d="M50 15C52 7 58 3 64 5C61 11 56 14 50 15Z" fill="#7fdcb4"/>
+        <g class="eyes">
+          <ellipse cx="35" cy="50" rx="4.6" ry="6.2" fill="#5a3d5c"/>
+          <ellipse cx="65" cy="50" rx="4.6" ry="6.2" fill="#5a3d5c"/>
+          <circle cx="36.6" cy="47.6" r="1.7" fill="#fff"/><circle cx="66.6" cy="47.6" r="1.7" fill="#fff"/>
+        </g>
+        <g class="eyes-joy" fill="none" stroke="#5a3d5c" stroke-width="3.2" stroke-linecap="round">
+          <path d="M29 52Q35 44 41 52"/><path d="M59 52Q65 44 71 52"/>
+        </g>
+        <ellipse cx="24" cy="61" rx="7" ry="4" fill="#ffb6d3"/>
+        <ellipse cx="76" cy="61" rx="7" ry="4" fill="#ffb6d3"/>
+        <path class="m-norm" d="M44 60Q50 66 56 60" fill="none" stroke="#5a3d5c" stroke-width="2.8" stroke-linecap="round"/>
+        <path class="m-open" d="M43 58Q50 74 57 58Z" fill="#ff7aa8" stroke="#5a3d5c" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="bubble" id="bubble">Hi hi! ♡</div>
+  </div>
+
+  <div class="wrap" id="wrap"><div id="board"></div><div class="banner" id="banner"></div></div>
+
+  <div class="tools">
+    <div class="seg" id="seg">
+      <div class="thumb" id="thumb"></div>
+      <button data-mode="fill" class="on">✿ Fill</button>
+      <button data-mode="cross">✕ Mark</button>
+    </div>
+    <button class="btn" id="undoBtn" disabled>↺ Undo</button>
+    <button class="btn warn" id="clearBtn">🧽 Clear</button>
+  </div>
+  <div class="hint">Tap or drag to paint · right-click or ✕ Mark to cross out · no undos, no clears = big bonus</div>
+
+  <div class="test">
+    <span class="lbl">Test zone ✿</span>
+    <button data-size="random" class="sel">Random</button>
+    <button data-size="5x6">5×6</button>
+    <button data-size="8x8">8×8</button>
+    <button data-size="10x10">10×10</button>
+    <button data-size="12x12">12×12</button>
+    <button data-size="15x15">15×15</button>
+    <button id="newBtn">New puzzle ↻</button>
+    <button id="resetCoins">Reset coins</button>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <svg viewBox="0 0 100 90" width="70" height="62" aria-hidden="true">
+      <path d="M50 14C78 14 92 36 92 57C92 77 74 83 50 83S8 77 8 57C8 36 22 14 50 14Z" fill="#fff" stroke="#f4c2da" stroke-width="3"/>
+      <path d="M50 15C49 8 44 4 38 4C40 10 44 14 50 15Z" fill="#8fe3c0"/><path d="M50 15C52 7 58 3 64 5C61 11 56 14 50 15Z" fill="#7fdcb4"/>
+      <g fill="none" stroke="#5a3d5c" stroke-width="3.2" stroke-linecap="round"><path d="M29 52Q35 44 41 52"/><path d="M59 52Q65 44 71 52"/></g>
+      <ellipse cx="24" cy="61" rx="7" ry="4" fill="#ffb6d3"/><ellipse cx="76" cy="61" rx="7" ry="4" fill="#ffb6d3"/>
+      <path d="M43 58Q50 74 57 58Z" fill="#ff7aa8" stroke="#5a3d5c" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>
+    <h2>Puzzle solved!</h2>
+    <div class="tier" id="mTier">Flawless!</div>
+    <div class="rows">
+      <div><span>Board</span><span id="mSize">8×8</span></div>
+      <div><span>Time</span><span id="mTime">0:00</span></div>
+      <div><span>Undos · Clears</span><span id="mUses">0 · 0</span></div>
+      <div><span id="mBaseLbl">Board coins</span><span id="mBase">+25</span></div>
+      <div><span>Tidy bonus</span><span id="mBonus">+25</span></div>
+      <div class="tot"><span>Total</span><span><span class="coin" id="mCoin"></span><span id="mTotal">+50</span></span></div>
+    </div>
+    <textarea class="share" id="shareTxt" rows="4" readonly></textarea>
+    <div class="acts">
+      <button class="btn" id="copyBtn">Copy result</button>
+      <button class="btn big" id="nextBtn">Next puzzle ✿</button>
+    </div>
+  </div>
+</div>
+
+<div id="fx"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
